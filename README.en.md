@@ -95,6 +95,8 @@ Folder and file names are in Turkish, as in the Turkish edition. The table gives
 | `olcum/senaryolar/` | Raw measurement outputs of the same scenarios. The README inside says which file came from which version. |
 | `olcum/ornek-cikti-kutulari-kaynagi.txt` | The raw output the "Sample output" boxes in the book were taken from. |
 
+The chapters with a numbered folder under `betikler/` are 3, 4, 7, 8, 9, 11, 12, 13, 14, 15 and 16. The scripts of Chapter 10 are under `betikler/senaryolar/`. The scripts of Chapter 18 are in the folders listed in the table below. There is no separate script folder in the repository for Chapters 1, 2, 5, 6, 17, 19 and 20. The configuration examples of Chapters 5 and 6 are in the book.
+
 ## Chapter 18 scenarios
 
 Chapter 18 of the handbook has 14 measurement scenarios. The first six sit in their own folders under `olcum/`. The scripts of the later ones are under `betikler/senaryolar/` (Turkish comments) and `betikler/senaryolar-en/` (English comments), and their raw outputs are under `olcum/senaryolar/`. Both script folders have the same file names. The "Measured on" column says where the script was run, it does not promise that it runs on other versions.
@@ -116,7 +118,21 @@ Chapter 18 of the handbook has 14 measurement scenarios. The first six sit in th
 | 13 | Execution styles on the secondary | 2025 RTM | the Availability Group built in scenario 12, readable secondary | `betikler/senaryolar/bolum-18-secondary-de-calistirma-bicimleri/` | `olcum/senaryolar/ag-calistirma-bicimleri/` |
 | 14 | Transaction and log counters during a flush | 2025 | sysadmin, about 1 GB free (in our run the log took 600 MB and Query Store 213 MB) | `betikler/senaryolar/bolum-18-flush-sirasinda-islem-ve-log-sayaclari/` | `olcum/senaryolar/flush-islem-sayaclari/` |
 
-The alert, the capture procedure and the pre failover check scripts of Chapters 12 and 13 are also under `betikler/senaryolar/`. The first comment line of each script file says which chapter it came from.
+In scenario 4 the file names differ from the names the PowerShell drivers look for. The mapping and the steps to run them are in [`olcum/eszamanli-yuk/README.md`](olcum/eszamanli-yuk/README.md) (in Turkish, with an English summary).
+
+The `Transactions/sec`, `Log Flushes/sec` and `Log Bytes Flushed/sec` values of scenario 14 are not rates per second. `sys.dm_os_performance_counters` returns these counters as cumulative values. The `fark` (difference) column in the output is the total increase between the two reads taken before and after the flush. Details are in [`olcum/senaryolar/README.md`](olcum/senaryolar/README.md) (in Turkish).
+
+### Scripts of Chapters 12 and 13
+
+The alert, the capture procedure and the pre failover check scripts of Chapters 12 and 13 are also under `betikler/senaryolar/`. They are not among the 14 scenarios of Chapter 18. The first comment line of each script file says which chapter it came from.
+
+| Topic | Measured on | Script | Raw output |
+|---|---|---|---|
+| Watching state transitions and the alert query | 2022 CU25, 2025 RTM (the output here is from 2022) | `betikler/senaryolar/bolum-12-durum-gecislerini-izlemek-ve-alarm-uretmek/` | `olcum/senaryolar/apc-durum-gecisleri/` |
+| 24 round watch with the capture procedure | 2025 RTM | `betikler/senaryolar/bolum-12-durum-gecislerini-izlemek-ve-alarm-uretmek/02-yakalayici-yordam.sql` | `olcum/senaryolar/apc-yakalayici-yordam/` |
+| Agent alert for queue saturation | 2025 RTM | `betikler/senaryolar/bolum-12-kuyruk-doygunlugu-icin-agent-alarmi/` | `olcum/senaryolar/kuyruk-alarmi/` |
+
+The pre failover check scripts are in `betikler/senaryolar/bolum-13-planli-failover-oncesi-kontrol/`. Their raw output is not in the repository.
 
 ## Before you run the scripts
 
@@ -156,7 +172,11 @@ Not measured are SQL Server 2016 and 2017, Linux, a clustered Availability Group
 
 ## License
 
-This repository has no separate license file. The scripts and measurement outputs are published publicly for the readers of the book. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for contributions and `CITATION.cff` for citation. `python3 tools/kontrol.py` checks the paths in the repository and patterns of secrets.
+© 2026 DMC Bilgi Teknolojileri, Çağlar Özenç. All rights reserved.
+
+Readers of the book may use the scripts in this repository in their own environments. There is no separate license file in the repository.
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for contributions and `CITATION.cff` for citation. `python3 tools/kontrol.py` checks the paths in the repository, patterns of secrets and absolute paths.
 
 ## Citation
 

@@ -93,6 +93,8 @@ FROM sys.database_query_store_options;
 | `olcum/senaryolar/` | Aynı senaryoların ham ölçüm çıktıları. Hangi dosyanın hangi sürümden geldiği klasördeki README dosyasındadır. |
 | `olcum/ornek-cikti-kutulari-kaynagi.txt` | Kitaptaki "Örnek çıktı" kutularının alındığı ham çıktı. |
 
+`betikler/` altında numaralı klasörü olan bölümler 3, 4, 7, 8, 9, 11, 12, 13, 14, 15 ve 16'dır. Bölüm 10'un betikleri `betikler/senaryolar/` altındadır. Bölüm 18'in betikleri aşağıdaki tabloda gösterilen klasörlerdedir. Bölüm 1, 2, 5, 6, 17, 19 ve 20 için depoda ayrı betik klasörü yoktur. Bölüm 5 ve 6'daki ayar örnekleri kitaptadır.
+
 ## Bölüm 18 senaryoları
 
 Kitabın Bölüm 18'inde 14 ölçüm senaryosu vardır. İlk altı senaryo `olcum/` altında kendi klasörlerindedir. Sonrakilerin betikleri `betikler/senaryolar/` (Türkçe yorumlu) ve `betikler/senaryolar-en/` (İngilizce yorumlu) altındadır, ham çıktıları `olcum/senaryolar/` altındadır. İki betik klasörünün dosya adları aynıdır. "Ölçüldüğü sürüm" sütunu betiğin hangi sürümde çalıştırıldığını gösterir, başka sürümde çalışacağı anlamına gelmez.
@@ -114,7 +116,21 @@ Kitabın Bölüm 18'inde 14 ölçüm senaryosu vardır. İlk altı senaryo `olcu
 | 13 | Secondary'de çalıştırma biçimleri | 2025 RTM | 12. senaryonun kurduğu Availability Group, okunabilir secondary | `betikler/senaryolar/bolum-18-secondary-de-calistirma-bicimleri/` | `olcum/senaryolar/ag-calistirma-bicimleri/` |
 | 14 | Flush sırasında işlem ve log sayaçları | 2025 | sysadmin, yaklaşık 1 GB boş alan (bizim koşuda log 600 MB, Query Store 213 MB) | `betikler/senaryolar/bolum-18-flush-sirasinda-islem-ve-log-sayaclari/` | `olcum/senaryolar/flush-islem-sayaclari/` |
 
-Bölüm 12 ve 13'teki alarm, yakalayıcı yordam ve failover öncesi kontrol betikleri de `betikler/senaryolar/` altındadır. Betik dosyalarının başındaki yorum satırı hangi kitap bölümünden alındığını söyler.
+Tablodaki 4. senaryoda dosya adları ile PowerShell sürücülerinin aradığı adlar farklıdır. Eşleşme ve çalıştırma adımları [`olcum/eszamanli-yuk/README.md`](olcum/eszamanli-yuk/README.md) dosyasındadır.
+
+Tablodaki 14. senaryoda okunan `Transactions/sec`, `Log Flushes/sec` ve `Log Bytes Flushed/sec` değerleri saniyelik hız değildir. `sys.dm_os_performance_counters` bu sayaçları kümülatif değer olarak verir. Çıktıdaki `fark` sütunu flush'tan önce ve sonra yapılan iki okuma arasındaki toplam artıştır. Ayrıntı [`olcum/senaryolar/README.md`](olcum/senaryolar/README.md) dosyasındadır.
+
+### Bölüm 12 ve 13 betikleri
+
+Bölüm 12 ve 13'teki alarm, yakalayıcı yordam ve failover öncesi kontrol betikleri de `betikler/senaryolar/` altındadır. Bunlar Bölüm 18'in 14 senaryosuna dahil değildir. Betik dosyalarının başındaki yorum satırı hangi kitap bölümünden alındığını söyler.
+
+| Konu | Ölçüldüğü sürüm | Betik | Ham çıktı |
+|---|---|---|---|
+| Durum geçişlerini izleme ve alarm sorgusu | 2022 CU25, 2025 RTM (depodaki çıktı 2022'den) | `betikler/senaryolar/bolum-12-durum-gecislerini-izlemek-ve-alarm-uretmek/` | `olcum/senaryolar/apc-durum-gecisleri/` |
+| Yakalayıcı yordamla 24 turluk izleme | 2025 RTM | `betikler/senaryolar/bolum-12-durum-gecislerini-izlemek-ve-alarm-uretmek/02-yakalayici-yordam.sql` | `olcum/senaryolar/apc-yakalayici-yordam/` |
+| Kuyruk doygunluğu için Agent alarmı | 2025 RTM | `betikler/senaryolar/bolum-12-kuyruk-doygunlugu-icin-agent-alarmi/` | `olcum/senaryolar/kuyruk-alarmi/` |
+
+Planlı failover öncesi kontrol betikleri `betikler/senaryolar/bolum-13-planli-failover-oncesi-kontrol/` klasöründedir. Bunların ham çıktısı depoda yoktur.
 
 ## Betikleri çalıştırmadan önce
 
@@ -154,7 +170,11 @@ Bölüm 12 ve 13'teki alarm, yakalayıcı yordam ve failover öncesi kontrol bet
 
 ## Lisans
 
-Bu depoda ayrı bir lisans dosyası yoktur. Betikler ve ölçüm çıktıları kitabın okuyucuları için herkese açık olarak yayınlanmıştır. Katkı için [`CONTRIBUTING.md`](CONTRIBUTING.md), atıf için `CITATION.cff` dosyasına bakın. `python3 tools/kontrol.py` depodaki yolları ve gizli bilgi kalıplarını denetler.
+© 2026 DMC Bilgi Teknolojileri, Çağlar Özenç. Tüm hakları saklıdır.
+
+Kitabın okuyucuları bu depodaki betikleri kendi ortamlarında kullanabilir. Depoda ayrı bir lisans dosyası yoktur.
+
+Katkı için [`CONTRIBUTING.md`](CONTRIBUTING.md), atıf için `CITATION.cff` dosyasına bakın. `python3 tools/kontrol.py` depodaki yolları, gizli bilgi kalıplarını ve mutlak yolları denetler.
 
 ## Atıf
 

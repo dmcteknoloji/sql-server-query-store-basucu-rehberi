@@ -16,6 +16,12 @@ Kitabın Bölüm 18'indeki ve sonradan eklenen bölümlerdeki senaryoların ham 
 | `apc-yakalayici-yordam/` | Sağlamlaştırılmış `qs_apc_yakala` yordamıyla 24 turluk `Verifying` ve `Expired` izlemesi | SQL Server 2025 RTM |
 | `ag-geri-basinc/` | İki düğümlü Availability Group'ta kuyruk doygunluğu ve `pending_message_count` örneklemesi | SQL Server 2025 RTM |
 
+## Sayaç birimi
+
+`flush-islem-sayaclari/f1.txt` dosyasındaki `Transactions/sec`, `Log Flushes/sec`, `Log Bytes Flushed/sec` ve `Log Flush Waits/sec` adları saniyelik hız izlenimi verir. `sys.dm_os_performance_counters` görünümünde saniyelik sayaçların `cntr_value` değeri ise kümülatiftir. Hız, iki okuma arasındaki farkın geçen süreye bölünmesiyle bulunur ([Microsoft belgesi](https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-views/sys-dm-os-performance-counters-transact-sql)).
+
+Bu yüzden `once` ve `sonra` sütunları o ana kadarki toplamlar, `fark` sütunu da flush'tan önceki ve sonraki okuma arasındaki toplam artıştır. Örneğin `Transactions/sec` satırındaki 228.152, saniyede 228.152 işlem demek değildir. Flush süresine (178,383 saniye) bölününce yaklaşık saniyede 1.280 işlem eder. Kitaptaki query başına değerler bu toplam artışın 43.056 yeni query'ye bölünmesidir.
+
 Dosyalar ölçüm sırasında alındığı gibi durur, düzenlenmedi. Bu klasörde olmayan ölçümler kitapta anlatılır ama ham çıktıları depoda yoktur. Bunun için kitaptaki betikleri çalıştırıp kendi çıktınızı alabilirsiniz.
 
 Bilinen sınırlar: Availability Group, `CLUSTER_TYPE = NONE` ile kurulmuş iki düğümlüdür. `Success` durumu hiçbir koşuda görülmedi. Ayrıntı kitabın Kaynaklar bölümündedir.
